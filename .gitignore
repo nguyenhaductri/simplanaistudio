@@ -65,3 +65,7 @@ application-secret.properties
 
 # --- Opencode / AI ---
 .opencode/
+
+# --- Local-only tools and scratch files ---
+/cloudflared.exe
+/scratch/

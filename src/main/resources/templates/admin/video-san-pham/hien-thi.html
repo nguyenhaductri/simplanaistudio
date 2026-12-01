@@ -45,13 +45,13 @@
         <!-- 1. PAGE HEADER: Title bên trái + Nút Đen "+ Thêm video" bên phải -->
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-[#0f172a] text-white flex items-center justify-center text-lg border border-slate-800 shadow-sm">
-                    <i class="fa-solid fa-film text-blue-400"></i>
+                <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-film"></i>
                 </div>
                 <div>
                     <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
                         <span>Quản lý Video Quảng Cáo Sản Phẩm</span>
-                        <span class="text-xs font-mono font-bold text-blue-600 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full" th:text="${tongVideo + ' video'}">0 video</span>
+                        <span class="text-xs font-mono font-semibold text-slate-600 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md" th:text="${tongVideo + ' video'}">0 video</span>
                     </h1>
                     <p class="text-xs text-slate-500 mt-0.5">Mỗi sản phẩm gắn 1 video quảng cáo/review thực tế hiển thị nổi bật trên đầu trang Chi tiết sản phẩm</p>
                 </div>
@@ -59,15 +59,15 @@
 
             <div class="flex items-center gap-2">
                 <a href="/admin/san-pham/hien-thi"
-                   class="btn-outline font-bold text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 shadow-xs transition">
+                   class="btn-outline font-semibold text-xs px-3.5 py-2 rounded-lg flex items-center gap-1.5 shadow-xs transition">
                     <i class="fa-solid fa-shirt"></i>
                     <span>Sản phẩm</span>
                 </a>
                 <button type="button"
                         onclick="moModalThemMoi()"
-                        class="btn-navy font-bold text-xs px-4 py-2.5 rounded-xl shadow-xs flex items-center gap-2 cursor-pointer transition">
+                        class="btn-navy font-semibold text-xs px-4 py-2 rounded-lg shadow-xs flex items-center gap-1.5 cursor-pointer transition">
                     <i class="fa-solid fa-plus"></i>
-                    <span>+ Thêm video quảng cáo</span>
+                    <span>Thêm video quảng cáo</span>
                 </button>
             </div>
         </div>
@@ -270,35 +270,8 @@
                 </table>
             </div>
 
-            <!-- Phân trang Pagination -->
-            <div th:if="${totalPages > 1}" class="p-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div class="text-xs text-slate-500">
-                    Hiển thị <strong th:text="${#lists.size(listVideo)}">0</strong> trên tổng số <strong th:text="${pageData.totalElements}">0</strong> video sản phẩm
-                </div>
-
-                <div class="flex items-center gap-1">
-                    <a th:if="${page > 0}"
-                       th:href="@{/admin/video-san-pham/hien-thi(page=${page - 1}, tuKhoa=${tuKhoa}, kichHoat=${kichHoatLoc})}"
-                       class="btn-outline px-3 py-1.5 rounded-lg text-xs font-bold">
-                        &larr; Trước
-                    </a>
-
-                    <th:block th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
-                        <a th:href="@{/admin/video-san-pham/hien-thi(page=${i}, tuKhoa=${tuKhoa}, kichHoat=${kichHoatLoc})}"
-                           th:text="${i + 1}"
-                           th:classappend="${i == page} ? 'bg-[#0f172a] text-white font-bold border-[#0f172a]' : 'btn-outline text-slate-700'"
-                           class="w-8 h-8 rounded-lg border flex items-center justify-center text-xs font-bold transition">
-                            1
-                        </a>
-                    </th:block>
-
-                    <a th:if="${page + 1 < totalPages}"
-                       th:href="@{/admin/video-san-pham/hien-thi(page=${page + 1}, tuKhoa=${tuKhoa}, kichHoat=${kichHoatLoc})}"
-                       class="btn-outline px-3 py-1.5 rounded-lg text-xs font-bold">
-                        Sau &rarr;
-                    </a>
-                </div>
-            </div>
+            <!-- Phân trang chuẩn đồng bộ toàn hệ thống -->
+            <div th:replace="~{admin/fragments/phan-trang :: phanTrang}"></div>
         </div>
         </form>
 

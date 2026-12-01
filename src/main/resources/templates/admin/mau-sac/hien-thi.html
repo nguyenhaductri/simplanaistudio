@@ -41,7 +41,7 @@
         <!-- 1. PAGE HEADER: Title bên trái + Nút Đen "+ Thêm màu sắc" bên phải -->
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-neutral-900 text-white flex items-center justify-center text-lg border border-neutral-800">
+                <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center text-sm">
                     <i class="fa-solid fa-palette"></i>
                 </div>
                 <div>
@@ -54,17 +54,60 @@
 
             <div class="flex items-center gap-2">
                 <a href="/admin/kich-thuoc/hien-thi"
-                   class="btn-outline font-semibold text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 shadow-xs transition">
-                    <i class="fa-solid fa-ruler-combined text-blue-600"></i>
+                   class="btn-outline font-semibold text-xs px-3.5 py-2 rounded-lg flex items-center gap-1.5 shadow-xs transition">
+                    <i class="fa-solid fa-ruler-combined text-slate-500"></i>
                     <span>Sang Kích thước (Size)</span>
                 </a>
                 <button type="button"
                         onclick="moModal('modalThemMauSac')"
-                        class="btn-navy font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-2 cursor-pointer transition">
+                        class="btn-navy font-semibold text-xs px-4 py-2 rounded-lg shadow-xs flex items-center gap-1.5 cursor-pointer transition">
                     <i class="fa-solid fa-plus"></i>
-                    <span>+ Thêm màu sắc</span>
+                    <span>Thêm màu sắc</span>
                 </button>
             </div>
+        </div>
+
+        <!-- KPI THỐNG KÊ NHANH & TAB LỌC TRẠNG THÁI -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a th:href="@{/admin/mau-sac/hien-thi(tuKhoa=${tuKhoa})}"
+               class="p-4 rounded-xl border transition shadow-xs flex items-center justify-between"
+               th:classappend="${kichHoat == null ? 'bg-slate-50 border-slate-700 ring-2 ring-slate-800' : 'bg-white border-slate-200 hover:border-slate-300'}">
+                <div>
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">Tất cả màu sắc</span>
+                    <span class="text-2xl font-bold text-slate-900 mt-1 block font-mono tracking-tight" th:text="${tongMauSac}">0</span>
+                </div>
+                <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-600 border border-slate-200/60 flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-palette"></i>
+                </div>
+            </a>
+
+            <a th:href="@{/admin/mau-sac/hien-thi(kichHoat=true, tuKhoa=${tuKhoa})}"
+               class="p-4 rounded-xl border transition shadow-xs flex items-center justify-between"
+               th:classappend="${kichHoat != null && kichHoat ? 'bg-slate-50 border-slate-700 ring-2 ring-slate-800' : 'bg-white border-slate-200 hover:border-slate-300'}">
+                <div>
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Đang hoạt động
+                    </span>
+                    <span class="text-2xl font-bold text-slate-900 mt-1 block font-mono tracking-tight" th:text="${soDangHoatDong}">0</span>
+                </div>
+                <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-600 border border-slate-200/60 flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+            </a>
+
+            <a th:href="@{/admin/mau-sac/hien-thi(kichHoat=false, tuKhoa=${tuKhoa})}"
+               class="p-4 rounded-xl border transition shadow-xs flex items-center justify-between"
+               th:classappend="${kichHoat != null && !kichHoat ? 'bg-slate-50 border-slate-700 ring-2 ring-slate-800' : 'bg-white border-slate-200 hover:border-slate-300'}">
+                <div>
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Tạm ngưng
+                    </span>
+                    <span class="text-2xl font-bold text-slate-900 mt-1 block font-mono tracking-tight" th:text="${soVoHieuHoa}">0</span>
+                </div>
+                <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-600 border border-slate-200/60 flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-circle-pause"></i>
+                </div>
+            </a>
         </div>
 
         <!-- 2. CARD BỘ LỌC TÌM KIẾM -->
@@ -83,11 +126,20 @@
             <form id="boLocContent" action="/admin/mau-sac/hien-thi" method="get" class="space-y-4 pt-2">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     
-                    <div class="sm:col-span-2">
+                    <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Tìm kiếm</label>
                         <input type="text" name="tuKhoa" th:value="${tuKhoa}"
                                placeholder="Tìm tên màu sắc hoặc mã Hex (VD: #1E3A8A)..."
                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white text-xs outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 text-slate-800 transition font-medium">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Trạng thái hoạt động</label>
+                        <select name="kichHoat" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white text-xs outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 text-slate-800 font-medium transition">
+                            <option value="">Tất cả trạng thái</option>
+                            <option value="true" th:selected="${kichHoat != null && kichHoat}">Đang hoạt động</option>
+                            <option value="false" th:selected="${kichHoat != null && !kichHoat}">Tạm ngưng</option>
+                        </select>
                     </div>
 
                     <div class="flex items-end gap-2">
@@ -246,23 +298,8 @@
                 </table>
             </div>
 
-            <div class="px-5 py-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500" th:if="${totalPages > 1}">
-                <div>
-                    Trang <span class="font-bold text-slate-900" th:text="${page + 1}">1</span> / <span th:text="${totalPages}">1</span>
-                </div>
-                <div class="flex items-center gap-1">
-                    <a th:if="${page > 0}"
-                       th:href="@{/admin/mau-sac/hien-thi(page=${page - 1}, tuKhoa=${tuKhoa})}"
-                       class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
-                        &larr; Trước
-                    </a>
-                    <a th:if="${page < totalPages - 1}"
-                       th:href="@{/admin/mau-sac/hien-thi(page=${page + 1}, tuKhoa=${tuKhoa})}"
-                       class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
-                        Sau &rarr;
-                    </a>
-                </div>
-            </div>
+            <!-- Phân trang chuẩn đồng bộ toàn hệ thống -->
+            <div th:replace="~{admin/fragments/phan-trang :: phanTrang}"></div>
 
         </form>
 
